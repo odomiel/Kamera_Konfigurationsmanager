@@ -4,6 +4,13 @@ Versionsschema: `JJ.MM.TT[bN]` (zweistelliges Jahr; mehrere Releases am selben T
 erhalten ein hochzählendes `bN`-Suffix). Die aktuelle Version steht in
 `kkm/version.py`.
 
+## 26.11.29 — 2026-11-29
+
+- **libffi auf 3.8.2 aktualisiert** (täglicher Dependency-Check). Die übrigen Quell-Pins
+  bleiben aktuell: Python 3.14.10, OpenSSL 3.5.9 (LTS-Zweig), Tcl/Tk 9.0.4. Die
+  gebündelten Laufzeit-Wheels zieht der Build ohnehin bei jedem Lauf in der neuesten
+  PyPI-Version.
+
 ## 26.11.23 — 2026-11-23
 
 - **Mindestfenstergröße festgelegt** (1100×500). Das Hauptfenster lässt sich nicht mehr
