@@ -4,6 +4,11 @@ Versionsschema: `JJ.MM.TT[bN]` (zweistelliges Jahr; mehrere Releases am selben T
 erhalten ein hochzählendes `bN`-Suffix). Die aktuelle Version steht in
 `kkm/version.py`.
 
+## 26.12.03 — 2026-12-03
+
+- **OpenSSL auf 3.5.10 aktualisiert** (täglicher Dependency-Check, LTS-Zweig 3.5). Die
+  übrigen Quell-Pins bleiben aktuell: Python 3.14.10, libffi 3.8.2, Tcl/Tk 9.0.4.
+
 ## 26.11.29 — 2026-11-29
 
 - **libffi auf 3.8.2 aktualisiert** (täglicher Dependency-Check). Die übrigen Quell-Pins
