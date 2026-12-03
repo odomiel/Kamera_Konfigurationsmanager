@@ -20,7 +20,7 @@
 # unterstuetzt, kann dieser Workaround wieder entfernt werden.
 #
 #   powershell -ExecutionPolicy Bypass -File build_windows.ps1
-#   powershell -ExecutionPolicy Bypass -File build_windows.ps1 -Bump   # Version vorher erhoehen
+#   powershell -ExecutionPolicy Bypass -File build_windows.ps1 -Bump   # Version nach den Tests erhoehen
 #
 # Die fertige .exe traegt die Versionsnummer im Namen:
 #   dist\Kamerakonfigurationsmanager_<Version>.exe
@@ -29,22 +29,41 @@ param([switch]$Bump)
 
 $ErrorActionPreference = "Stop"
 
-if ($Bump) {
-    Write-Host "==== Version erhoehen ===="
-    py -3.14 bump_version.py
+# Startet Python 3.14 und bricht das Skript ab, wenn der Befehl fehlschlaegt.
+# ErrorActionPreference allein reicht nicht: PowerShell 5.1 wertet den Exit-Code
+# externer Programme nicht aus.
+function Invoke-Py {
+    param([string]$Schritt, [string[]]$Argumente)
+    & py -3.14 @Argumente
+    if ($LASTEXITCODE -ne 0) {
+        throw "Abbruch: $Schritt fehlgeschlagen (Exit-Code $LASTEXITCODE)."
+    }
 }
-# Einzige Quelle der Wahrheit: kkm/version.py (dieselbe, die auch die Spec liest).
-$Version = (py -3.14 bump_version.py --print).Trim()
 
 Write-Host "==== Abhaengigkeiten sicherstellen (Python 3.14, Tcl/Tk 9.0) ===="
-py -3.14 -m pip install --upgrade pip pyinstaller
+# Ohne Netz meldet "pip install --upgrade" trotzdem Erfolg, solange eine alte Version
+# installiert ist. "pip index" schlaegt dann fehl, deshalb vorab diese Pruefung.
+Invoke-Py "Abfrage des Paketservers (Internetverbindung?)" @("-m", "pip", "index", "versions", "pip")
+Invoke-Py "Aktualisierung von pip/PyInstaller" @("-m", "pip", "install", "--upgrade", "pip", "pyinstaller")
 # Laufzeit-Abhaengigkeiten aus requirements.txt: zeroconf, cryptography UND sv-ttk
 # (das Sun-Valley-Theme fuer Hell/Dunkel). Fehlte sv-ttk hier, buendelte PyInstaller
 # es nicht -> die .exe blieb ohne Dark-Mode beim hellen Windows-Standard-Theme.
-py -3.14 -m pip install -r requirements.txt
+Invoke-Py "Aktualisierung der Laufzeit-Pakete" @("-m", "pip", "install", "--upgrade", "--upgrade-strategy", "eager", "-r", "requirements.txt")
+
+# Die Pakete koennen gerade auf eine neue Hauptversion gesprungen sein.
+Write-Host "==== Tests ===="
+Invoke-Py "Testlauf" @("-m", "unittest", "discover", "-s", "tests")
+
+# Erst nach den Tests, damit ein Abbruch keine Versionsnummer verbraucht.
+if ($Bump) {
+    Write-Host "==== Version erhoehen ===="
+    Invoke-Py "Versionserhoehung" @("bump_version.py")
+}
+# Einzige Quelle der Wahrheit: kkm/version.py (dieselbe, die auch die Spec liest).
+$Version = "$(Invoke-Py "Lesen der Version" @("bump_version.py", "--print"))".Trim()
 
 Write-Host "==== PyInstaller-Build ($Version) ===="
-py -3.14 -m PyInstaller --noconfirm Kamerakonfigurationsmanager.spec
+Invoke-Py "PyInstaller-Build" @("-m", "PyInstaller", "--noconfirm", "Kamerakonfigurationsmanager.spec")
 
 $Exe = "dist\Kamerakonfigurationsmanager_$Version.exe"
 if (-not (Test-Path $Exe)) { throw "Erwartete Datei fehlt: $Exe" }

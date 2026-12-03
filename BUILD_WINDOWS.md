@@ -12,7 +12,7 @@ muss **auf Windows** laufen.
 
 ```powershell
 py -3.14 -m pip install --upgrade pip pyinstaller
-py -3.14 -m pip install -r requirements.txt
+py -3.14 -m pip install --upgrade --upgrade-strategy eager -r requirements.txt
 ```
 
 **Warum Python 3.14?** Es haelt die Python-Version zur Linux-AppImage konsistent
@@ -35,11 +35,15 @@ der `.exe` das Sun-Valley-Theme und der **Dunkelmodus funktioniert nicht**
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File build_windows.ps1
-powershell -ExecutionPolicy Bypass -File build_windows.ps1 -Bump   # Version vorher erhoehen
+powershell -ExecutionPolicy Bypass -File build_windows.ps1 -Bump   # Version nach bestandenen Tests erhoehen
 
 # oder direkt, ohne das Skript:
 py -3.14 -m PyInstaller --noconfirm Kamerakonfigurationsmanager.spec
 ```
+
+Das Skript aktualisiert zuerst alle Pakete (Internetverbindung noetig) und fuehrt dann
+die Tests aus. Schlaegt ein Schritt fehl, bricht es ab, ohne eine `.exe` zu bauen. Der
+direkte PyInstaller-Aufruf macht beides nicht.
 
 Ergebnis: `dist\Kamerakonfigurationsmanager_<Version>.exe` (z. B.
 `Kamerakonfigurationsmanager_26.07.11b6.exe`) — eine eigenstaendige, portable Datei,

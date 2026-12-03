@@ -4,6 +4,17 @@ Versionsschema: `JJ.MM.TT[bN]` (zweistelliges Jahr; mehrere Releases am selben T
 erhalten ein hochzählendes `bN`-Suffix). Die aktuelle Version steht in
 `kkm/version.py`.
 
+## 26.12.03b1 — 2026-12-03
+
+- **Windows-Build aktualisiert jetzt auch die Laufzeit-Pakete.** Bisher ließ
+  `build_windows.ps1` bereits installierte Pakete auf ihrem alten Stand, sodass sie
+  veraltet in die `.exe` gelangten. Jetzt holt `pip` (`--upgrade --upgrade-strategy
+  eager`) auch indirekte Abhängigkeiten in der neuesten Version. `BUILD_WINDOWS.md`
+  ist entsprechend angepasst.
+- **Windows-Build bricht bei Fehlern ab.** `build_windows.ps1` prüft vorab, ob der
+  Paketserver erreichbar ist, führt vor dem Build die Tests aus und stoppt, sobald ein
+  Schritt fehlschlägt. `-Bump` erhöht die Version erst nach bestandenen Tests.
+
 ## 26.12.03 — 2026-12-03
 
 - **OpenSSL auf 3.5.10 aktualisiert** (täglicher Dependency-Check, LTS-Zweig 3.5). Die
