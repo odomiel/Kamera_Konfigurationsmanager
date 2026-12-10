@@ -62,6 +62,27 @@ if ($Bump) {
 # Einzige Quelle der Wahrheit: kkm/version.py (dieselbe, die auch die Spec liest).
 $Version = "$(Invoke-Py "Lesen der Version" @("bump_version.py", "--print"))".Trim()
 
+# --- Abgleich python.org-Python <-> AppImage-Pin -------------------------------
+# Anders als bei den pip-Wheels oben erbt die .exe Python SELBST sowie OpenSSL,
+# libffi und Tcl/Tk vom installierten python.org-Python. build_appimage.sh baut
+# diese C-Bibliotheken nur fuer die Linux-AppImage aus dem Quelltext; auf Windows
+# gibt es dafuer keinen Upgrade-Schritt. Laeuft das installierte Python dem Pin
+# (PY_VER in build_appimage.sh) hinterher, landen aeltere C-Libs in der .exe, ohne
+# dass es auffaellt. Das ist kein Fehler (python.org kann die Patchversion noch
+# nicht anbieten) -> nur warnen, Build fortsetzen.
+$PinZeile = Select-String -Path "build_appimage.sh" -Pattern '^PY_VER=(\S+)' | Select-Object -First 1
+if ($PinZeile) {
+    $PyPin = $PinZeile.Matches[0].Groups[1].Value
+    $PyIst = ((& py -3.14 --version 2>&1) -replace '^Python\s+', '').Trim()
+    if ($PyIst -ne $PyPin) {
+        Write-Warning ("Python-Versatz: installiert $PyIst, AppImage-Pin $PyPin. Die .exe " +
+            "buendelt OpenSSL/libffi/Tcl-Tk aus dem installierten Python $PyIst, nicht die " +
+            "AppImage-Pins. Fuer Gleichstand python.org-Python $PyPin installieren und neu bauen.")
+    } else {
+        Write-Host ">> Python $PyIst stimmt mit dem AppImage-Pin ueberein."
+    }
+}
+
 Write-Host "==== PyInstaller-Build ($Version) ===="
 Invoke-Py "PyInstaller-Build" @("-m", "PyInstaller", "--noconfirm", "Kamerakonfigurationsmanager.spec")
 

@@ -4,6 +4,16 @@ Versionsschema: `JJ.MM.TT[bN]` (zweistelliges Jahr; mehrere Releases am selben T
 erhalten ein hochzählendes `bN`-Suffix). Die aktuelle Version steht in
 `kkm/version.py`.
 
+## 26.12.10b1 — 2026-12-10
+
+- **Windows-Build warnt bei veraltetem Python-Unterbau.** `build_windows.ps1`
+  vergleicht die installierte `py -3.14`-Version mit dem `PY_VER`-Pin aus
+  `build_appimage.sh` und meldet eine Abweichung deutlich. Hintergrund: Die `.exe`
+  erbt Python selbst sowie OpenSSL, libffi und Tcl/Tk vom installierten
+  python.org-Python — anders als die pip-Wheels zieht der Build diese C-Bibliotheken
+  **nicht** nach. Lief das installierte Python dem Pin hinterher, landeten bisher
+  stillschweigend ältere C-Libs in der `.exe`. Der Build läuft trotz Warnung weiter.
+
 ## 26.12.10 — 2026-12-10
 
 - **Build-Abhängigkeiten aktualisiert** (täglicher Dependency-Check): Python auf

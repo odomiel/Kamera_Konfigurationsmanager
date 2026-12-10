@@ -25,6 +25,15 @@ PyInstaller (siehe Kommentar in `build_windows.ps1`). Der Dunkelmodus (`sv-ttk`)
 laeuft auf Tk 9 unveraendert.
 `--upgrade pyinstaller` haelt PyInstaller aktuell.
 
+**Wichtig: Python selbst (inkl. OpenSSL, libffi, Tcl/Tk) wird NICHT vom Build
+nachgezogen.** Die pip-Wheels (zeroconf, cryptography, sv-ttk, …) aktualisiert das
+Skript eager; Python, OpenSSL, libffi und Tcl/Tk stecken dagegen im installierten
+python.org-Python und aendern sich nur, wenn du dort eine neuere **3.14.x** von
+python.org installierst. Der Linux-Pin dafuer ist `PY_VER` in `build_appimage.sh`.
+`build_windows.ps1` vergleicht die installierte Version mit diesem Pin und **warnt**
+bei Abweichung (baut aber weiter). Fuer gleichen C-Bibliotheks-Stand wie die AppImage
+also python.org-Python auf die gepinnte Version bringen und neu bauen.
+
 `tkinter` ist im offiziellen Windows-Python bereits enthalten. `cryptography`
 liefert ein fertiges Wheel inkl. Krypto-Backend (fuer den Passwort-Tresor).
 `requirements.txt` bringt ausserdem **`sv-ttk`** mit — ohne dieses Wheel fehlt in
