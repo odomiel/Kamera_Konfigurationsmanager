@@ -4,6 +4,13 @@ Versionsschema: `JJ.MM.TT[bN]` (zweistelliges Jahr; mehrere Releases am selben T
 erhalten ein hochzählendes `bN`-Suffix). Die aktuelle Version steht in
 `kkm/version.py`.
 
+## 26.12.10 — 2026-12-10
+
+- **Build-Abhängigkeiten aktualisiert** (täglicher Dependency-Check): Python auf
+  3.14.11, Tcl/Tk auf 9.0.5, libffi auf 3.8.3. OpenSSL bleibt auf dem LTS-Zweig 3.5
+  (3.5.10, weiterhin aktuell). Die zugehörigen `SRC_SHA256`-Prüfsummen in
+  `build_appimage.sh` sind mitgezogen.
+
 ## 26.12.03b1 — 2026-12-03
 
 - **Windows-Build aktualisiert jetzt auch die Laufzeit-Pakete.** Bisher ließ

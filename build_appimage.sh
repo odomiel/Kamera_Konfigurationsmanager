@@ -18,11 +18,11 @@ APPDIR="$BUILD/AppDir"
 PREFIX="$APPDIR/usr"
 JOBS="$(nproc)"
 
-TCL_VER=9.0.4
-TK_VER=9.0.4
-PY_VER=3.14.10
+TCL_VER=9.0.5
+TK_VER=9.0.5
+PY_VER=3.14.11
 PY_XY=3.14
-FFI_VER=3.8.2
+FFI_VER=3.8.3
 SSL_VER=3.5.10
 
 APP=Kamerakonfigurationsmanager
@@ -51,10 +51,10 @@ pruefe_sha256() {  # pruefe_sha256 <datei> <erwartet>
 # Spiegel/kompromittiertes Paket. Bei einem Versions-Bump (TCL_VER/… oben) MITBUMPEN:
 # `sha256sum <neuer tarball>` eintragen, sonst bricht der Build hier bewusst ab.
 declare -A SRC_SHA256=(
-    ["tcl-$TCL_VER.tar.gz"]=d0aed49230bc02a65c1e0229e65f34590a4b037ec40d546f32573b467f7551ea
-    ["tk-$TK_VER.tar.gz"]=d7a146d2917eb8b5cc95276dbf0e3d03c7464d2b19c1675357857c989301dbb4
-    ["python-$PY_VER.tgz"]=9e4996c19ae5a3df31f10c37723661f71d3455d73bd005f79df7098e5cc13192
-    ["libffi-$FFI_VER.tar.gz"]=a699fda2b090c4b46cb79cf60c4dacfce480eb05742c0de66acf3af174a47f92
+    ["tcl-$TCL_VER.tar.gz"]=30976086a2aa577dca715736085d089ba32b4171f4fdac1798e115cf1b4e678d
+    ["tk-$TK_VER.tar.gz"]=89034276e316d4b0df9c94f3e7437e574d574751fc74880fc8bf0fffed69c629
+    ["python-$PY_VER.tgz"]=f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4
+    ["libffi-$FFI_VER.tar.gz"]=ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2
     ["openssl-$SSL_VER.tar.gz"]=809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03
 )
 
