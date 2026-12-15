@@ -4,6 +4,13 @@ Versionsschema: `JJ.MM.TT[bN]` (zweistelliges Jahr; mehrere Releases am selben T
 erhalten ein hochzählendes `bN`-Suffix). Die aktuelle Version steht in
 `kkm/version.py`.
 
+## 26.12.15 — 2026-12-15
+
+- **Stapelimport von Benutzerlisten: „Alle Dateien" ist jetzt die Vorauswahl.** Im
+  Dateiauswahl-Dialog der Menüs *Benutzer* und *ONVIF-Benutzer* stand im
+  Typ-Auswahlfeld bisher „Textliste/CSV" vorausgewählt; jetzt ist „Alle Dateien" der
+  Standard (Textliste/CSV und Verschlüsseltes ZIP bleiben weiterhin wählbar).
+
 ## 26.12.10b1 — 2026-12-10
 
 - **Windows-Build warnt bei veraltetem Python-Unterbau.** `build_windows.ps1`

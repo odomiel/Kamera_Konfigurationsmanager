@@ -211,9 +211,9 @@ class ActionDialog(tk.Toplevel):
         7-Zip/WinZip erstellt), wird das Archiv-Passwort maskiert abgefragt."""
         path = filedialog.askopenfilename(
             parent=self, title=title,
-            filetypes=[(t("Textliste/CSV"), "*.txt *.csv"),
-                       (t("Verschlüsseltes ZIP"), "*.zip"),
-                       (t("Alle Dateien"), "*.*")])
+            filetypes=[(t("Alle Dateien"), "*.*"),
+                       (t("Textliste/CSV"), "*.txt *.csv"),
+                       (t("Verschlüsseltes ZIP"), "*.zip")])
         if not path:
             return None, None
         zip_password = None
