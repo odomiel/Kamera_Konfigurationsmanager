@@ -1,4 +1,6 @@
-<img src="assets/Kamerakonfigurationsmanager.png" alt="Kamera_Konfigurationsmanager-Icon" width="96" align="right">
+<p align="center">
+  <img src="assets/Kamerakonfigurationsmanager.png" alt="Kamera_Konfigurationsmanager-Icon" width="128">
+</p>
 
 # Kamera_Konfigurationsmanager
 
