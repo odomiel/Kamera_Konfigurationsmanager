@@ -1,3 +1,5 @@
+<img src="assets/Kamerakonfigurationsmanager.png" alt="Kamera_Konfigurationsmanager-Icon" width="96" align="right">
+
 # Kamera_Konfigurationsmanager
 
 Plattformübergreifendes Desktop-Tool zum Verwalten und Konfigurieren von

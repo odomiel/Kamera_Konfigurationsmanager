@@ -1,3 +1,5 @@
+<img src="assets/Kamerakonfigurationsmanager.png" alt="Kamera_Konfigurationsmanager icon" width="96" align="right">
+
 # Camera Configuration Manager
 
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
