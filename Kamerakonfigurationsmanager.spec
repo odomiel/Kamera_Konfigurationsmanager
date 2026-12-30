@@ -29,6 +29,7 @@ VERSION = _m.group(1) if _m else "0"
 # README/Lizenzen mit ins Bundle (zur Laufzeit ueber sys._MEIPASS auffindbar).
 datas = [
     ("README.md", "."),
+    ("README.de.md", "."),
     ("HILFE.md", "."),
     ("HILFE_EN.md", "."),
     ("LICENSE", "."),
